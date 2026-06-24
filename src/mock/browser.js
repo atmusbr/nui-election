@@ -34,9 +34,19 @@ if (import.meta.env.DEV && isBrowser()) {
     {
       Name: "PREFEITO",
       Candidates: [
-        { Number: "13", Name: "João Silva", Party: "PT", Image: "candidato1.jpg" },
+        {
+          Number: "13",
+          Name: "João Silva",
+          Party: "PT",
+          Image: "candidato1.jpg",
+        },
         { Number: "45", Name: "Ciro Gomes", Party: "PDT", Image: "ciro.jpg" },
-        { Number: "22", Name: "Edvaldo Nogueira", Party: "PSB", Image: "edvaldo.jpg" },
+        {
+          Number: "22",
+          Name: "Edvaldo Nogueira",
+          Party: "PSB",
+          Image: "edvaldo.jpg",
+        },
       ],
     },
     {
@@ -62,7 +72,7 @@ if (import.meta.env.DEV && isBrowser()) {
   };
 
   window.fetch = async (input, init) => {
-    const url = typeof input === "string" ? input : input?.url ?? "";
+    const url = typeof input === "string" ? input : (input?.url ?? "");
     const match = /^https?:\/\/(?:election|vrp|nui-fallback)\/(.+)$/.exec(url);
     if (!match) return realFetch(input, init);
 
@@ -99,7 +109,8 @@ if (import.meta.env.DEV && isBrowser()) {
   if (document.body) applyAssets();
   else document.addEventListener("DOMContentLoaded", applyAssets);
 
-  const send = (Action, Payload) => window.postMessage({ Action, Payload }, "*");
+  const send = (Action, Payload) =>
+    window.postMessage({ Action, Payload }, "*");
 
   window.nui = {
     send,

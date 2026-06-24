@@ -52,7 +52,9 @@ const brailleGrids = {
     <span
       class="relative z-10 flex text-black flex-col justify-center items-center h-full font-bold text-lg"
     >
-      <span :class="mode === 'green' ? 'scale-y-125' : ''">{{ labels[mode] }}</span>
+      <span :class="mode === 'green' ? 'scale-y-125' : ''">{{
+        labels[mode]
+      }}</span>
       <div class="flex items-center gap-2">
         <Braile
           v-for="(grid, i) in brailleGrids[mode]"

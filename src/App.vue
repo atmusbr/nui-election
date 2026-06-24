@@ -25,7 +25,9 @@ const numberLength = computed(() =>
 );
 
 const candidates = computed(() =>
-  hierarchy.value.length > 0 ? hierarchy.value[currentVote.value].Candidates : [],
+  hierarchy.value.length > 0
+    ? hierarchy.value[currentVote.value].Candidates
+    : [],
 );
 
 const selected = computed(() => candidates.value[selectedIndex.value] ?? null);
@@ -45,7 +47,9 @@ const brailleNumbers = [
 ];
 
 function playAudio(type) {
-  const audio = new Audio(`./audios/${type === "confirm" ? "confirm" : "key"}.mp3`);
+  const audio = new Audio(
+    `./audios/${type === "confirm" ? "confirm" : "key"}.mp3`,
+  );
   audio.currentTime = 0;
   audio.play();
 }
@@ -63,7 +67,10 @@ async function voteWhite() {
   playAudio("confirm");
   loading.value = true;
   try {
-    const result = await fetchNui("Vote", { Vote: currentVote.value + 1, Candidate: "white" });
+    const result = await fetchNui("Vote", {
+      Vote: currentVote.value + 1,
+      Candidate: "white",
+    });
     if (result) {
       if (currentVote.value + 1 >= hierarchy.value.length) {
         done.value = true;
@@ -138,9 +145,11 @@ useNuiEvent("Close", () => {
 });
 
 onMounted(() => {
-  fetchNui("Config").then((data) => {
-    if (data) hierarchy.value = data;
-  }).catch(() => {});
+  fetchNui("Config")
+    .then((data) => {
+      if (data) hierarchy.value = data;
+    })
+    .catch(() => {});
 });
 </script>
 
@@ -190,7 +199,9 @@ onMounted(() => {
                       <p><b>Partido:</b> {{ selected.Party }}</p>
                     </div>
                     <p
-                      v-else-if="!selected && String(typed).length >= numberLength"
+                      v-else-if="
+                        !selected && String(typed).length >= numberLength
+                      "
                       class="text-5xl font-bold mt-6 animate-pulse"
                     >
                       VOTO NULO
