@@ -38,22 +38,22 @@ if (import.meta.env.DEV && isBrowser()) {
           Number: "13",
           Name: "João Silva",
           Party: "PT",
-          Image: "candidato1.jpg",
+          Image: "candidato1.webp",
         },
-        { Number: "45", Name: "Ciro Gomes", Party: "PDT", Image: "ciro.jpg" },
+        { Number: "45", Name: "Ciro Gomes", Party: "PDT", Image: "candidato1.webp" },
         {
           Number: "22",
           Name: "Edvaldo Nogueira",
           Party: "PSB",
-          Image: "edvaldo.jpg",
+          Image: "candidato1.webp",
         },
       ],
     },
     {
       Name: "VEREADOR",
       Candidates: [
-        { Number: "1301", Name: "José Costa", Party: "PT", Image: "jose.jpg" },
-        { Number: "4502", Name: "Zé Pena", Party: "PDT", Image: "ze.jpg" },
+        { Number: "1301", Name: "José Costa", Party: "PT", Image: "candidato1.webp" },
+        { Number: "4502", Name: "Zé Pena", Party: "PDT", Image: "candidato1.webp" },
       ],
     },
   ];
