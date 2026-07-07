@@ -235,7 +235,7 @@ onMounted(() => {
             <div class="w-96 flex flex-col gap-4">
               <div class="h-20 bg-white border rounded border-neutural-300">
                 <img
-                  :src="'images/logo.png'"
+                  :src="'images/logo.webp'"
                   class="size-full object-contain object-center"
                 />
               </div>
